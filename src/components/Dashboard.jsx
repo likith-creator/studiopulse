@@ -11,7 +11,7 @@ export default function Dashboard({ onChase, onMarkPaid, onShowToast }) {
   const base = scorePortfolioRisk(state)
   const who = base.shockTargetClient?.client
   const shown = late && who ? scorePortfolioRisk({ ...state, shockClientName: who, shockExtraDays: 45 }) : base
-  const in30 = (m) => m.forecast.points.filter((p) => p.date <= shift(shift('2026-12-21'))).at(-1).adjustedBalance
+  const in30 = (m) => m.forecast.points.filter((p) => p.date <= shift('2026-12-21')).at(-1).adjustedBalance
   const overdue = state.invoices.filter((i) => i.status === 'Overdue')
   const top = overdue.filter((i) => !i.isRecoveryMilestone && !i.hasRecoverySplit).sort((a, b) => b.amount - a.amount)[0]
   const all = [base, shown].flatMap((m) => m.forecast.points.map((p) => p.adjustedBalance))
